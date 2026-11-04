@@ -69,7 +69,7 @@ export function ContactLinks({
                     ? cn(
                         buttonVariants({ size: "lg" }),
                         pillClassName,
-                        "bg-linear-to-r from-primary to-violet text-primary-foreground shadow-[0_8px_30px_-8px_color-mix(in_oklab,var(--electric-cyan)_55%,transparent)] hover:bg-transparent hover:text-primary-foreground hover:shadow-[0_12px_40px_-8px_color-mix(in_oklab,var(--electric-violet)_70%,transparent)]",
+                        "bg-primary text-primary-foreground shadow-[0_8px_30px_-8px_color-mix(in_oklab,var(--blaze-orange)_55%,transparent)] hover:bg-primary hover:text-primary-foreground hover:shadow-[0_12px_40px_-8px_color-mix(in_oklab,var(--blaze-orange)_75%,transparent)]",
                       )
                     : secondaryPillClassName
               }

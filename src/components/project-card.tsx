@@ -30,8 +30,8 @@ export function ProjectCard({
       })}
       to="/"
     >
-      <Card className="relative h-full w-full gap-0 rounded-2xl bg-card/80 py-0 text-sm ring-white/8 transition-[transform,box-shadow] duration-300 ease-out transform-[rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/project:shadow-[0_30px_60px_-25px_color-mix(in_oklab,var(--electric-cyan)_35%,transparent)] group-hover/project:ring-white/20 motion-reduce:transform-none">
-        <div className="relative aspect-16/10 overflow-hidden border-b border-white/6 bg-[radial-gradient(ellipse_at_50%_120%,color-mix(in_oklab,var(--electric-violet)_30%,transparent),transparent_70%),linear-gradient(to_bottom,var(--secondary),var(--card))]">
+      <Card className="relative h-full w-full gap-0 rounded-2xl bg-card/80 py-0 text-sm ring-white/8 transition-[transform,box-shadow] duration-300 ease-out transform-[rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/project:shadow-[0_30px_60px_-25px_color-mix(in_oklab,var(--blaze-orange)_35%,transparent)] group-hover/project:ring-white/20 motion-reduce:transform-none">
+        <div className="relative aspect-16/10 overflow-hidden border-b border-white/6 bg-[radial-gradient(ellipse_at_50%_120%,color-mix(in_oklab,var(--deep-sea-green)_65%,transparent),transparent_70%),linear-gradient(to_bottom,var(--secondary),var(--card))]">
           {project.thumbnail ? (
             <img
               alt={project.thumbnail.alt}
@@ -88,7 +88,7 @@ export function ProjectCard({
             {project.skills.map((skill) => (
               <li key={skill}>
                 <Badge
-                  className="rounded-md bg-white/6 font-mono text-[0.6875rem] font-normal text-foreground/75"
+                  className="rounded-md bg-deep-sea-green/70 font-mono text-[0.6875rem] font-normal text-wild-sand/85"
                   variant="secondary"
                 >
                   {skill}

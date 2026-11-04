@@ -45,7 +45,7 @@ export function HighlightsSection() {
                   <SpotlightCard className="h-full gap-5 p-7">
                     <span
                       aria-hidden="true"
-                      className="grid size-10 place-items-center rounded-xl bg-linear-to-br from-primary/20 to-violet/20 font-mono text-xs text-primary ring-1 ring-white/10"
+                      className="grid size-10 place-items-center rounded-xl bg-deep-sea-green font-mono text-xs text-wild-sand ring-1 ring-white/10"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>

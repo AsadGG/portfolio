@@ -24,7 +24,7 @@ export function Footer() {
     <footer className="relative mt-16 overflow-hidden border-t border-white/8 bg-linear-to-b from-transparent to-black/40">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[min(56rem,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--electric-violet)_22%,transparent),transparent)]"
+        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[min(56rem,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--deep-sea-green)_60%,transparent),transparent)]"
       />
       <div className={`relative ${containerClassName} py-20`}>
         <SectionState compact skeleton={<FooterSkeleton />} state={profile}>

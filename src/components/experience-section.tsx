@@ -63,7 +63,7 @@ export function ExperienceSection({
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-2.5 left-0 size-3.75 rounded-full border-2 border-primary bg-background shadow-[0_0_0_6px_color-mix(in_oklab,var(--electric-cyan)_12%,transparent),0_0_24px_color-mix(in_oklab,var(--electric-cyan)_45%,transparent)]"
+                    className="absolute top-2.5 left-0 size-3.75 rounded-full border-2 border-primary bg-background shadow-[0_0_0_6px_color-mix(in_oklab,var(--blaze-orange)_12%,transparent),0_0_24px_color-mix(in_oklab,var(--blaze-orange)_45%,transparent)]"
                   />
                   <h3 className="text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
                     {engagement.heading}

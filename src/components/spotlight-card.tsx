@@ -16,7 +16,7 @@ export function SpotlightCard({
       {...props}
       {...pointer}
       className={cn(
-        "relative isolate gap-4 rounded-2xl bg-card/70 p-6 text-sm text-card-foreground ring-white/8 transition-[box-shadow,translate] duration-300 ease-out before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(28rem_circle_at_var(--mx,50%)_var(--my,0%),color-mix(in_oklab,var(--electric-cyan)_11%,transparent),transparent_65%)] before:opacity-0 before:transition-opacity before:duration-500 hover:-translate-y-0.5 hover:ring-white/16 hover:before:opacity-100 motion-reduce:hover:translate-y-0",
+        "relative isolate gap-4 rounded-2xl bg-card/70 p-6 text-sm text-card-foreground ring-white/8 transition-[box-shadow,translate] duration-300 ease-out before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(28rem_circle_at_var(--mx,50%)_var(--my,0%),color-mix(in_oklab,var(--blaze-orange)_10%,transparent),transparent_65%)] before:opacity-0 before:transition-opacity before:duration-500 hover:-translate-y-0.5 hover:ring-white/16 hover:before:opacity-100 motion-reduce:hover:translate-y-0",
         className,
       )}
     />

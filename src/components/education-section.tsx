@@ -25,7 +25,7 @@ export function EducationSection() {
               <SpotlightCard className="flex-row items-start gap-5 p-7 sm:p-8">
                 <span
                   aria-hidden="true"
-                  className="grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-primary/25 to-violet/25 text-primary ring-1 ring-white/10"
+                  className="grid size-12 shrink-0 place-items-center rounded-xl bg-deep-sea-green text-wild-sand ring-1 ring-white/10"
                 >
                   <GraduationCapIcon className="size-5" />
                 </span>

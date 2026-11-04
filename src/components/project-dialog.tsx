@@ -37,7 +37,7 @@ function SkillList({ skills, label }: { skills: string[]; label: string }) {
       {skills.map((skill) => (
         <li key={skill}>
           <Badge
-            className="h-6 rounded-md bg-white/6 px-2 font-mono text-[0.6875rem] font-normal text-foreground/80"
+            className="h-6 rounded-md bg-deep-sea-green/70 px-2 font-mono text-[0.6875rem] font-normal text-wild-sand/85"
             variant="secondary"
           >
             {skill}

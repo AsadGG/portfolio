@@ -57,7 +57,7 @@ export function StickyHeader() {
           >
             <span
               aria-hidden="true"
-              className="grid size-7 shrink-0 place-items-center rounded-full bg-linear-to-br from-primary to-violet text-[11px] font-semibold tracking-tight text-primary-foreground"
+              className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold tracking-tight text-primary-foreground"
             >
               {initials(name)}
             </span>
@@ -81,7 +81,7 @@ export function StickyHeader() {
               <a
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "hidden h-9 gap-2 rounded-full bg-foreground px-4 text-sm text-background hover:bg-foreground/85 hover:text-background lg:inline-flex",
+                  "hidden h-9 gap-2 rounded-full bg-primary px-4 text-sm text-primary-foreground hover:bg-primary/85 hover:text-primary-foreground lg:inline-flex",
                 )}
                 href={`mailto:${profile.data.email}`}
               >
@@ -118,7 +118,7 @@ export function StickyHeader() {
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-0.5 origin-left animate-scroll-progress bg-linear-to-r from-primary via-sky-300 to-violet"
+        className="absolute inset-x-0 top-0 h-0.5 origin-left animate-scroll-progress bg-linear-to-r from-deep-sea-green to-primary"
       />
     </header>
   );
@@ -162,7 +162,7 @@ function getSectionLinkProps(
   return {
     "aria-current": active ? ("true" as const) : undefined,
     className: active
-      ? "bg-white/10 text-foreground hover:bg-white/10"
+      ? "bg-deep-sea-green text-foreground hover:bg-deep-sea-green"
       : "text-sm md:text-[0.8125rem]",
   };
 }

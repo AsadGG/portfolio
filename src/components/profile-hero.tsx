@@ -40,7 +40,7 @@ export function ProfileHero({ profile }: { profile: Profile }) {
         id="profile-name"
       >
         {leading ? <span className="block">{leading}</span> : null}{" "}
-        <span className="block bg-linear-to-r from-primary via-sky-300 to-violet bg-clip-text pb-[0.1em] text-transparent">
+        <span className="block bg-linear-to-r from-primary to-[color-mix(in_oklab,var(--blaze-orange)_70%,var(--wild-sand))] bg-clip-text pb-[0.1em] text-transparent">
           {last}
         </span>
       </h1>
@@ -58,7 +58,7 @@ export function ProfileHero({ profile }: { profile: Profile }) {
         className="absolute bottom-10 left-0 hidden items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-muted-foreground uppercase md:flex"
       >
         <span className="relative h-12 w-px overflow-hidden bg-white/10">
-          <span className="absolute inset-0 animate-scroll-cue bg-linear-to-b from-primary to-violet motion-reduce:animate-none" />
+          <span className="absolute inset-0 animate-scroll-cue bg-linear-to-b from-deep-sea-green to-primary motion-reduce:animate-none" />
         </span>
         Scroll
       </div>

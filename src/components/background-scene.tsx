@@ -80,8 +80,8 @@ function readCssColor(name: string, fallback: string) {
 function createParticleGeometry(count: number) {
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
-  const cyan = readCssColor("--electric-cyan", "#67e8f9");
-  const violet = readCssColor("--electric-violet", "#a78bfa");
+  const orange = readCssColor("--blaze-orange", "#ea580c");
+  const green = readCssColor("--deep-sea-green", "#134e4a");
   const neutral = new Color("#94a3b8");
 
   for (let i = 0; i < count; i += 1) {
@@ -91,8 +91,10 @@ function createParticleGeometry(count: number) {
     positions[offset + 2] = -Math.random() * 14 + 1;
 
     const roll = Math.random();
-    const color = roll < 0.18 ? cyan : roll < 0.32 ? violet : neutral;
-    const brightness = color === neutral ? 0.26 : 0.5;
+    const color = roll < 0.18 ? orange : roll < 0.32 ? green : neutral;
+    // The brand colors are darker than the old cyan and violet, so they need
+    // more strength to show against the background.
+    const brightness = color === neutral ? 0.26 : color === green ? 1 : 0.8;
     colors[offset] = color.r * brightness;
     colors[offset + 1] = color.g * brightness;
     colors[offset + 2] = color.b * brightness;
@@ -227,8 +229,8 @@ const cardFragmentShader = /* glsl */ `
   uniform float uRadius;
   uniform vec2 uSize;
   uniform vec2 uUvScale;
-  uniform vec3 uCyan;
-  uniform vec3 uViolet;
+  uniform vec3 uOrange;
+  uniform vec3 uGreen;
   varying vec2 vUv;
 
   float roundedBox(vec2 p, vec2 b, float r) {
@@ -252,12 +254,12 @@ const cardFragmentShader = /* glsl */ `
       1.0 - (1.0 - vUv.y) * uUvScale.y * zoom
     );
     vec3 image = texture2D(uMap, uv).rgb;
-    vec3 placeholder = mix(uViolet, uCyan, vUv.x) * 0.16 + 0.03;
+    vec3 placeholder = mix(uGreen, uOrange, vUv.x) * 0.16 + 0.03;
     vec3 color = mix(placeholder, image, uLoaded);
     color *= mix(0.6, 1.05, uHover);
 
     float rim = 1.0 - smoothstep(0.0, 0.028, abs(d));
-    color += mix(uViolet, uCyan, vUv.y) * rim * mix(0.22, 1.0, uHover);
+    color += mix(uGreen, uOrange, vUv.y) * rim * mix(0.22, 1.0, uHover);
 
     // Cards on the far side of the ring recede into the background.
     float depth = gl_FrontFacing ? 1.0 : 0.22;
@@ -274,8 +276,8 @@ type CardUniforms = {
   uRadius: { value: number };
   uSize: { value: Vector2 };
   uUvScale: { value: Vector2 };
-  uCyan: { value: Color };
-  uViolet: { value: Color };
+  uOrange: { value: Color };
+  uGreen: { value: Color };
 };
 
 /** A plane bent along the gallery's cylinder so cards follow its curve. */
@@ -295,7 +297,7 @@ function createCurvedCardGeometry(radius: number) {
   return geometry;
 }
 
-function createCardMaterial(cyan: Color, violet: Color) {
+function createCardMaterial(orange: Color, green: Color) {
   const uniforms: CardUniforms = {
     uMap: { value: null },
     uLoaded: { value: 0 },
@@ -304,8 +306,8 @@ function createCardMaterial(cyan: Color, violet: Color) {
     uRadius: { value: 0.07 },
     uSize: { value: new Vector2(CARD_WIDTH, CARD_HEIGHT) },
     uUvScale: { value: new Vector2(1, 1) },
-    uCyan: { value: cyan },
-    uViolet: { value: violet },
+    uOrange: { value: orange },
+    uGreen: { value: green },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -378,10 +380,10 @@ function HeroGallery({
 
   const geometry = useMemo(() => createCurvedCardGeometry(radius), [radius]);
   const materials = useMemo(() => {
-    const cyan = readCssColor("--electric-cyan", "#67e8f9");
-    const violet = readCssColor("--electric-violet", "#a78bfa");
+    const orange = readCssColor("--blaze-orange", "#ea580c");
+    const green = readCssColor("--deep-sea-green", "#134e4a");
     return Array.from({ length: cards.length }, () =>
-      createCardMaterial(cyan, violet),
+      createCardMaterial(orange, green),
     );
   }, [cards.length]);
 

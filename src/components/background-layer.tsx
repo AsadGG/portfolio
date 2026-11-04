@@ -72,7 +72,7 @@ export function BackgroundLayer() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background bg-[radial-gradient(ellipse_70%_55%_at_12%_0%,color-mix(in_oklab,var(--electric-cyan)_13%,transparent),transparent_65%),radial-gradient(ellipse_55%_50%_at_92%_18%,color-mix(in_oklab,var(--electric-violet)_15%,transparent),transparent_65%),radial-gradient(ellipse_80%_45%_at_50%_110%,color-mix(in_oklab,var(--electric-violet)_9%,transparent),transparent_70%)]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background bg-[radial-gradient(ellipse_70%_55%_at_12%_0%,color-mix(in_oklab,var(--blaze-orange)_11%,transparent),transparent_65%),radial-gradient(ellipse_55%_50%_at_92%_18%,color-mix(in_oklab,var(--deep-sea-green)_55%,transparent),transparent_65%),radial-gradient(ellipse_80%_45%_at_50%_110%,color-mix(in_oklab,var(--deep-sea-green)_40%,transparent),transparent_70%)]"
       data-background={mode}
       data-quality={quality}
       data-motion={reducedMotion ? "static" : "animated"}

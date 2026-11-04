@@ -42,7 +42,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
       {
         name: "theme-color",
-        content: "#0b0d17",
+        content: "#111827",
       },
       {
         name: "description",
@@ -106,7 +106,7 @@ function NotFound() {
     <main className="mx-auto grid min-h-svh w-[min(1200px,calc(100%-2.5rem))] place-content-center justify-items-center gap-6 text-center">
       <p
         aria-hidden="true"
-        className="bg-linear-to-r from-primary via-sky-300 to-violet bg-clip-text font-mono text-sm tracking-[0.3em] text-transparent"
+        className="font-mono text-sm tracking-[0.3em] text-primary"
       >
         ERROR 404
       </p>
@@ -119,7 +119,7 @@ function NotFound() {
       <a
         className={cn(
           buttonVariants({ size: "lg" }),
-          "h-11 rounded-full bg-linear-to-r from-primary to-violet px-6 text-sm text-primary-foreground hover:text-primary-foreground",
+          "h-11 rounded-full bg-primary px-6 text-sm text-primary-foreground hover:text-primary-foreground",
         )}
         href={import.meta.env.BASE_URL}
       >
