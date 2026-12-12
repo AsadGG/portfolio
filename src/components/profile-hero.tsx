@@ -1,22 +1,41 @@
+import { ArrowDownIcon, MapPinIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { BackgroundLayer } from "#/components/background-layer";
 import { ContactLinks } from "#/components/contact-links";
+import { Button } from "#/components/ui/button";
 import { Skeleton } from "#/components/ui/skeleton";
 import type { Profile } from "#/data/data-module";
+import { scrollToSection } from "#/sections";
+import stack from "#/stack.webp";
 
-// Shorter than the viewport so the next section peeks in as a cue to scroll.
 const heroClassName =
-  "relative flex min-h-[calc(88svh-4rem)] flex-col items-start justify-center gap-8 py-24";
+  "relative isolate flex bg-background flex-col justify-center pt-14 pb-4 sm:pt-18 md:min-h-[clamp(31rem,66svh,44rem)] md:py-20";
 
-const enterClassName = "animate-rise motion-reduce:animate-none";
+const localTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Karachi",
+  hour: "2-digit",
+  minute: "2-digit",
+});
 
-function splitName(name: string) {
-  const lastSpace = name.lastIndexOf(" ");
-  return lastSpace === -1
-    ? { leading: "", last: name }
-    : { leading: name.slice(0, lastSpace), last: name.slice(lastSpace + 1) };
+function KarachiTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const refresh = () => setTime(localTime.format(new Date()));
+    refresh();
+    const timer = window.setInterval(refresh, 10000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <span className="border-l border-white/20 pl-4 text-muted-foreground">
+      {time} PKT
+    </span>
+  );
 }
 
 export function ProfileHero({ profile }: { profile: Profile }) {
-  const { leading, last } = splitName(profile.name);
+  const emphasis = profile.headline.indexOf(" Software ");
 
   return (
     <section
@@ -25,42 +44,58 @@ export function ProfileHero({ profile }: { profile: Profile }) {
       data-section="hero"
       id="hero"
     >
-      <HeroBackdrop />
-      <p
-        className={`${enterClassName} inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/3 py-1.5 pr-3.5 pl-3 font-mono text-xs text-muted-foreground`}
-      >
-        <span aria-hidden="true" className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/60 motion-reduce:animate-none" />
-          <span className="relative inline-flex size-2 rounded-full bg-primary" />
-        </span>
-        {profile.location}
-      </p>
-      <h1
-        className={`${enterClassName} text-[clamp(3.5rem,11vw,8.5rem)] leading-[0.88] font-semibold tracking-[-0.055em] [--rise-delay:75ms]`}
-        id="profile-name"
-      >
-        {leading ? <span className="block">{leading}</span> : null}{" "}
-        <span className="block bg-linear-to-r from-primary to-[color-mix(in_oklab,var(--blaze-orange)_70%,var(--wild-sand))] bg-clip-text pb-[0.1em] text-transparent">
-          {last}
-        </span>
-      </h1>
-      <p
-        className={`${enterClassName} max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground [--rise-delay:150ms] sm:text-xl`}
-      >
-        {profile.headline}
-      </p>
-      <ContactLinks
-        className={`${enterClassName} [--rise-delay:200ms]`}
-        profile={profile}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-10 left-0 hidden items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-muted-foreground uppercase md:flex"
-      >
-        <span className="relative h-12 w-px overflow-hidden bg-white/10">
-          <span className="absolute inset-0 animate-scroll-cue bg-linear-to-b from-deep-sea-green to-primary motion-reduce:animate-none" />
-        </span>
-        Scroll
+      <div className="relative z-10 animate-rise motion-reduce:animate-none md:w-3/5">
+        <p className="flex items-center gap-4 font-mono text-[11px] tracking-[0.08em] text-[#cccac8] uppercase sm:text-xs">
+          <span className="inline-flex items-center gap-2">
+            <MapPinIcon aria-hidden="true" className="size-4 text-primary" />
+            <span>{profile.location}</span>
+          </span>
+          <KarachiTime />
+        </p>
+        <h1
+          className="mt-6 -ml-[0.045em] text-[clamp(2rem,11.3vw,4.5rem)] leading-[1.07] font-semibold tracking-[-0.05em] after:ml-[0.035em] after:inline-block after:size-[0.125em] after:rounded-full after:bg-primary md:text-[min(6.25vw,5.5rem)]"
+          id="profile-name"
+        >
+          {profile.name}
+        </h1>
+        <p className="mt-3 text-[clamp(1.08rem,5vw,1.9rem)] leading-snug font-medium tracking-[-0.028em] md:text-[min(2.45vw,2.15rem)]">
+          <span className="text-primary">
+            {profile.headline.slice(0, emphasis < 0 ? undefined : emphasis)}
+          </span>
+          {emphasis >= 0 && profile.headline.slice(emphasis)}
+        </p>
+        {profile.tagline && (
+          <p className="mt-5 max-w-[30em] text-base leading-relaxed text-pretty text-muted-foreground md:w-[85%] lg:text-lg">
+            {profile.tagline}
+          </p>
+        )}
+        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-4 max-[375px]:gap-x-1 sm:mt-10 sm:gap-x-7 lg:gap-x-9">
+          <Button
+            className="h-12 gap-3 rounded-full px-5 text-sm max-[375px]:gap-1.5 max-[375px]:px-3 font-semibold hover:bg-[#ff924f] sm:h-13 sm:px-6 sm:text-[15px]"
+            onClick={() => scrollToSection("experience")}
+            size="lg"
+          >
+            View projects{" "}
+            <ArrowDownIcon
+              className="size-4.5 transition-transform motion-safe:group-hover/button:translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Button>
+          <div className="relative before:absolute before:top-2 before:-left-3 lg:before:-left-4 before:hidden before:h-6 before:w-px before:bg-white/15 sm:before:block">
+            <ContactLinks profile={profile} />
+          </div>
+        </div>
+      </div>
+      <div className="pointer-events-none relative -mx-5 mt-3 flex items-center justify-center sm:mx-auto sm:w-full md:absolute md:inset-y-0 md:-right-[6%] md:mt-0 md:w-[54%]">
+        <BackgroundLayer />
+        <img
+          alt="Three layers of black glass and glowing orange code"
+          className="relative aspect-square w-full max-w-[24rem] mask-[radial-gradient(closest-side,black_86%,transparent)] mix-blend-screen md:max-w-[min(47vw,64svh,40rem)]"
+          fetchPriority="high"
+          src={stack}
+          width="1254"
+          height="1254"
+        />
       </div>
     </section>
   );
@@ -73,41 +108,15 @@ export function ProfileHeroSkeleton() {
       aria-label="Loading Profile"
       className={heroClassName}
     >
-      <Skeleton aria-hidden="true" className="h-7 w-44 rounded-full" />
-      <div className="w-full space-y-3">
-        <Skeleton
-          aria-hidden="true"
-          className="h-[clamp(3rem,9vw,7rem)] w-[min(30rem,80%)] rounded-3xl"
-        />
-        <Skeleton
-          aria-hidden="true"
-          className="h-[clamp(3rem,9vw,7rem)] w-[min(36rem,90%)] rounded-3xl"
-        />
-      </div>
+      <Skeleton aria-hidden="true" className="h-4 w-60" />
       <Skeleton
         aria-hidden="true"
-        className="h-6 w-[min(28rem,78%)] rounded-full"
+        className="mt-6 h-[min(10vw,5rem)] w-full md:w-1/2"
       />
-      <div className="flex flex-wrap gap-3">
-        {["email", "phone", "github", "linkedin"].map((key) => (
-          <Skeleton
-            aria-hidden="true"
-            className="h-11 w-32 rounded-full"
-            key={key}
-          />
-        ))}
-      </div>
-      <span className="sr-only">Loading Profile</span>
+      <Skeleton aria-hidden="true" className="mt-5 h-8 w-4/5 md:w-2/5" />
+      <Skeleton aria-hidden="true" className="mt-6 h-14 w-4/5 md:w-1/3" />
+      <Skeleton aria-hidden="true" className="mt-9 h-12 w-44 rounded-full" />
+      <div className="aspect-square w-full max-w-96 md:hidden" />
     </output>
-  );
-}
-
-/** A faint engineering grid that fades out from behind the name. */
-function HeroBackdrop() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-[linear-gradient(to_right,rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-size-[72px_72px] mask-[radial-gradient(ellipse_70%_60%_at_25%_45%,black,transparent_75%)]"
-    />
   );
 }

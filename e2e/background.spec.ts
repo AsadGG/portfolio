@@ -32,7 +32,8 @@ test.describe("background quality tiers", () => {
     await expect(background).toHaveAttribute("data-quality", "high");
     const canvas = background.locator("canvas");
     await expect(canvas).toBeAttached();
-    await expect.poll(() => canvasPixelRatio(canvas)).toBe(2);
+    // The artwork scales with the page, so its CSS width can be fractional.
+    await expect.poll(() => canvasPixelRatio(canvas)).toBeCloseTo(2, 2);
   });
 });
 
@@ -176,7 +177,7 @@ test("the canvas background stays error-free while scrolling the page", async ({
   expect(errors).toEqual([]);
 });
 
-test("without WebGL the gradient stays visible and the 3D chunk is not requested", async ({
+test("without canvas support the artwork and gradient stay visible", async ({
   page,
 }) => {
   const errors = collectConsoleErrors(page);
@@ -194,7 +195,7 @@ test("without WebGL the gradient stays visible and the 3D chunk is not requested
       contextType,
       ...args
     ) {
-      if (contextType === "webgl" || contextType === "webgl2") return null;
+      if (contextType === "2d") return null;
       return Reflect.apply(getContext, this, [
         contextType,
         ...args,
@@ -216,6 +217,7 @@ test("without WebGL the gradient stays visible and the 3D chunk is not requested
   expect(backgroundStyles.backgroundImage).toContain("radial-gradient");
   expect(backgroundStyles.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
   await expect(background.locator("canvas")).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /black glass/ })).toBeVisible();
   await expect(
     page.getByRole("main").getByRole("heading", { level: 1 }),
   ).toBeVisible();

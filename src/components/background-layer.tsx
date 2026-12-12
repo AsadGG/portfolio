@@ -1,152 +1,74 @@
-import { ArrowUpRightIcon } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
-
-import type { BackgroundQuality } from "#/components/background-scene";
-import { type GalleryItem, useGalleryItems } from "#/gallery-store";
-
-const BackgroundScene = lazy(() => import("#/components/background-scene"));
-
-type BackgroundMode = "canvas" | "gradient";
+import { useEffect, useRef, useState } from "react";
 
 export function BackgroundLayer() {
-  const [mode, setMode] = useState<BackgroundMode>("gradient");
-  const [quality, setQuality] = useState<BackgroundQuality>();
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [hoveredItem, setHoveredItem] = useState<GalleryItem | null>(null);
-  const [lastHoveredItem, setLastHoveredItem] = useState<GalleryItem>();
-  const galleryItems = useGalleryItems();
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [supported, setSupported] = useState(true);
+  const [lowPower, setLowPower] = useState(false);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
-    let currentQuality = getBackgroundQuality();
-    let webglSupported: boolean | undefined;
-    let cancelDeferredScene: (() => void) | undefined;
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
+    const element = canvas.current;
+    if (!element) return;
+    const context = element.getContext("2d");
+    if (!context) {
+      setSupported(false);
+      return;
+    }
 
-    const hasWebGL = () => {
-      webglSupported ??= supportsWebGL();
-      return webglSupported;
-    };
-
-    const deferScene = () => {
-      cancelDeferredScene?.();
-      if (!hasWebGL()) return;
-
-      cancelDeferredScene = runWhenIdle(() => {
-        setMode("canvas");
-      });
-    };
-
-    const updateMotionPreference = () => {
-      const shouldReduceMotion = motionPreference.matches;
-      setReducedMotion(shouldReduceMotion);
-      if (shouldReduceMotion) {
-        cancelDeferredScene?.();
-        setMode(hasWebGL() ? "canvas" : "gradient");
-      } else {
-        deferScene();
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = window.matchMedia("(pointer: coarse), (width < 768px)");
+    // Draw once per size. CSS moves the entire field, so idle frames need no JS.
+    function draw() {
+      if (!element || !context) return;
+      const { width, height } = element.getBoundingClientRect();
+      const ratio = Math.min(
+        window.devicePixelRatio,
+        compact.matches ? 1.25 : 2,
+      );
+      setLowPower(compact.matches);
+      element.width = Math.round(width * ratio);
+      element.height = Math.round(height * ratio);
+      context.scale(ratio, ratio);
+      context.fillStyle = "#ff762e";
+      context.shadowColor = "#ff641a";
+      context.shadowBlur = 6 * ratio;
+      for (let i = 1; i <= (compact.matches ? 48 : 90); i++) {
+        const x = ((i * 0.618) % 1) * width;
+        const y = ((i * 0.414) % 1) * height;
+        context.globalAlpha = 0.3 + (i % 6) / 8;
+        context.beginPath();
+        context.arc(x, y, i % 5 === 0 ? 1.45 : 0.85, 0, 2 * Math.PI);
+        context.fill();
       }
-    };
-
-    const updateQuality = () => {
-      const nextQuality = getBackgroundQuality();
-      if (nextQuality === currentQuality) return;
-      currentQuality = nextQuality;
-      setQuality(nextQuality);
-      deferScene();
-    };
-
-    setQuality(currentQuality);
-    updateMotionPreference();
-    motionPreference.addEventListener("change", updateMotionPreference);
-    window.addEventListener("resize", updateQuality);
-
+    }
+    const updateMotion = () => setStill(motion.matches);
+    updateMotion();
+    const resize = new ResizeObserver(draw);
+    resize.observe(element);
+    compact.addEventListener("change", draw);
+    motion.addEventListener("change", updateMotion);
     return () => {
-      cancelDeferredScene?.();
-      motionPreference.removeEventListener("change", updateMotionPreference);
-      window.removeEventListener("resize", updateQuality);
+      resize.disconnect();
+      compact.removeEventListener("change", draw);
+      motion.removeEventListener("change", updateMotion);
     };
   }, []);
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background bg-[radial-gradient(ellipse_70%_55%_at_12%_0%,color-mix(in_oklab,var(--blaze-orange)_11%,transparent),transparent_65%),radial-gradient(ellipse_55%_50%_at_92%_18%,color-mix(in_oklab,var(--deep-sea-green)_55%,transparent),transparent_65%),radial-gradient(ellipse_80%_45%_at_50%_110%,color-mix(in_oklab,var(--deep-sea-green)_40%,transparent),transparent_70%)]"
-      data-background={mode}
-      data-quality={quality}
-      data-motion={reducedMotion ? "static" : "animated"}
+      className="absolute inset-y-0 -inset-x-1/4 overflow-hidden bg-background bg-[radial-gradient(ellipse_at_center,#44180966,transparent_68%)] mask-[radial-gradient(ellipse_at_center,black_42%,transparent_72%)]"
+      data-background={supported ? "canvas" : "gradient"}
+      data-quality={lowPower ? "low" : "high"}
+      data-motion={still ? "static" : "animated"}
     >
-      {mode === "canvas" && quality && (
-        <Suspense fallback={null}>
-          <BackgroundScene
-            galleryItems={galleryItems}
-            onGalleryHover={(item) => {
-              setHoveredItem(item);
-              if (item) setLastHoveredItem(item);
-            }}
-            onGalleryOpen={openProject}
-            quality={quality}
-            reducedMotion={reducedMotion}
-          />
-        </Suspense>
+      <div className="absolute inset-0 bg-[linear-gradient(28deg,transparent_49.6%,#ffffff14_50%,transparent_50.4%),linear-gradient(-28deg,transparent_49.6%,#ffffff14_50%,transparent_50.4%)] bg-size-[170px_90px] bg-center mask-[radial-gradient(ellipse_at_center,transparent_28%,black_52%)]" />
+      {supported && (
+        <canvas
+          ref={canvas}
+          className="absolute inset-0 size-full mask-[radial-gradient(ellipse_at_center,transparent_34%,black_52%)] motion-safe:animate-drift"
+        />
       )}
-      <p
-        className="absolute right-8 bottom-8 flex items-center gap-3 rounded-full border border-white/10 bg-background/70 py-2 pr-3 pl-4 text-sm text-foreground opacity-0 shadow-lg backdrop-blur-md transition-[opacity,translate] duration-300 data-[visible=true]:opacity-100 motion-safe:translate-y-2 motion-safe:data-[visible=true]:translate-y-0"
-        data-visible={hoveredItem !== null}
-      >
-        <span className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
-          Open
-        </span>
-        {lastHoveredItem?.name}
-        <ArrowUpRightIcon className="size-4 text-primary" />
-      </p>
     </div>
   );
-}
-
-/**
- * The gallery is a pointer-only shortcut, so it opens a Project through the
- * same card link keyboard and screen reader users reach in Experience.
- */
-function openProject(item: GalleryItem) {
-  document
-    .querySelector<HTMLAnchorElement>(
-      `[data-project-link="${CSS.escape(item.id)}"]`,
-    )
-    ?.click();
-}
-
-function getBackgroundQuality(): BackgroundQuality {
-  return window.matchMedia("(pointer: coarse)").matches ||
-    window.innerWidth < 768
-    ? "low"
-    : "high";
-}
-
-function supportsWebGL() {
-  const canvas = document.createElement("canvas");
-  try {
-    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
-
-function runWhenIdle(callback: () => void) {
-  const idleWindow = window as Window & {
-    requestIdleCallback?: (
-      callback: () => void,
-      options?: { timeout: number },
-    ) => number;
-    cancelIdleCallback?: (handle: number) => void;
-  };
-
-  if (idleWindow.requestIdleCallback) {
-    const handle = idleWindow.requestIdleCallback(callback, { timeout: 2000 });
-    return () => idleWindow.cancelIdleCallback?.(handle);
-  }
-
-  const handle = window.setTimeout(callback, 1000);
-  return () => window.clearTimeout(handle);
 }

@@ -43,9 +43,5 @@ export function revealOnView(element: HTMLElement | null) {
   return () => shared.unobserve(element);
 }
 
-/**
- * Styles for `revealOnView` items. Set `--reveal-index` to stagger siblings
- * that enter the viewport together.
- */
 export const revealClassName =
-  "data-[reveal=hidden]:translate-y-6 data-[reveal=hidden]:opacity-0 data-[reveal=shown]:transition-[opacity,translate] data-[reveal=shown]:delay-[calc(var(--reveal-index,0)*90ms)] data-[reveal=shown]:duration-700 data-[reveal=shown]:ease-[cubic-bezier(0.22,1,0.36,1)]";
+  "data-[reveal=hidden]:translate-y-6 data-[reveal=hidden]:opacity-0 focus-within:opacity-100 data-[reveal=shown]:transition-[opacity,translate] data-[reveal=shown]:duration-700 data-[reveal=shown]:ease-[cubic-bezier(0.22,1,0.36,1)]";

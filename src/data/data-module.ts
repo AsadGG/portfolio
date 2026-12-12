@@ -22,6 +22,7 @@ export const EDUCATION_COLLECTION_KEY = "education";
 export const profileSchema = z.object({
   name: z.string().min(1),
   headline: z.string().min(1),
+  tagline: z.string().min(1).optional(),
   location: z.string().min(1),
   email: z.string().email(),
   phone: z.string().min(1),

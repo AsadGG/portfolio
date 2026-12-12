@@ -28,7 +28,7 @@ export function useHighlights(): ViewState<Highlight[]> {
     };
   }
 
-  if (query.data) {
+  if (query.isReady && query.data) {
     return {
       status: "ready",
       data: query.data.map((highlight) => highlightSchema.parse(highlight)),

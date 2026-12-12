@@ -1,42 +1,16 @@
-import { cn } from "cn";
-import { ArrowUpRightIcon, MailIcon, PhoneIcon } from "lucide-react";
+import { MailIcon, PhoneIcon } from "lucide-react";
 
 import { GitHubIcon, LinkedInIcon } from "#/components/brand-icons";
-import { buttonVariants } from "#/components/ui/button";
 import type { Profile } from "#/data/data-module";
-
-const pillClassName =
-  "group/contact h-11 gap-2 rounded-full px-5 text-sm [&_svg:not([class*='size-'])]:size-4";
-
-const secondaryPillClassName = cn(
-  buttonVariants({ variant: "outline", size: "lg" }),
-  pillClassName,
-  "border-white/12 bg-white/3 text-foreground backdrop-blur-sm hover:border-white/25 hover:bg-white/8",
-);
-
-const compactLinkClassName =
-  "inline-flex items-center gap-2 rounded-full text-sm text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-4";
 
 export function ContactLinks({
   profile,
   variant = "hero",
-  className,
 }: {
   profile: Pick<Profile, "email" | "phone" | "github" | "linkedin">;
   variant?: "hero" | "compact";
-  className?: string;
 }) {
   const links = [
-    {
-      label: "Email",
-      href: `mailto:${profile.email}`,
-      icon: <MailIcon aria-hidden="true" />,
-    },
-    {
-      label: profile.phone,
-      href: `tel:${profile.phone.replace(/[^\d+]/g, "")}`,
-      icon: <PhoneIcon aria-hidden="true" />,
-    },
     {
       label: "GitHub",
       href: profile.github,
@@ -49,29 +23,37 @@ export function ContactLinks({
       icon: <LinkedInIcon />,
       external: true,
     },
+    {
+      label: "Email",
+      href: `mailto:${profile.email}`,
+      icon: <MailIcon aria-hidden="true" />,
+    },
+    {
+      label: profile.phone,
+      href: `tel:${profile.phone.replace(/[^\d+]/g, "")}`,
+      icon: <PhoneIcon aria-hidden="true" />,
+    },
   ];
 
+  const iconsOnly = variant === "hero";
   return (
-    <nav aria-label="Contact links" className={className}>
+    <nav aria-label="Contact links">
       <ul
-        className={cn(
-          "flex flex-wrap items-center",
-          variant === "hero" ? "gap-3" : "gap-x-6 gap-y-3",
-        )}
+        className={
+          iconsOnly
+            ? "flex items-center gap-1 max-[350px]:gap-0 lg:gap-2"
+            : "flex flex-wrap items-center gap-x-6 gap-y-4"
+        }
       >
-        {links.map((link, index) => (
+        {links.map((link) => (
           <li key={link.href}>
             <a
+              aria-label={link.label}
+              title={link.label}
               className={
-                variant === "compact"
-                  ? compactLinkClassName
-                  : index === 0
-                    ? cn(
-                        buttonVariants({ size: "lg" }),
-                        pillClassName,
-                        "bg-primary text-primary-foreground shadow-[0_8px_30px_-8px_color-mix(in_oklab,var(--blaze-orange)_55%,transparent)] hover:bg-primary hover:text-primary-foreground hover:shadow-[0_12px_40px_-8px_color-mix(in_oklab,var(--blaze-orange)_75%,transparent)]",
-                      )
-                    : secondaryPillClassName
+                iconsOnly
+                  ? "grid size-9 max-[350px]:size-8 place-items-center rounded-full text-[#c4c4c6] transition-colors hover:bg-white/5 hover:text-primary sm:size-10 [&_svg]:size-5"
+                  : "inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary [&_svg]:size-4"
               }
               href={link.href}
               {...(link.external
@@ -79,13 +61,7 @@ export function ContactLinks({
                 : {})}
             >
               {link.icon}
-              {link.label}
-              {variant === "hero" && index === 0 ? (
-                <ArrowUpRightIcon
-                  aria-hidden="true"
-                  className="-mr-1 transition-transform duration-300 group-hover/contact:translate-x-0.5 group-hover/contact:-translate-y-0.5"
-                />
-              ) : null}
+              {!iconsOnly && link.label}
             </a>
           </li>
         ))}

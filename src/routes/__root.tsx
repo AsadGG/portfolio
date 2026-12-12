@@ -1,4 +1,3 @@
-import geistLatinFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
@@ -11,16 +10,17 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { cn } from "cn";
 import { useState } from "react";
 
-import { BackgroundLayer } from "#/components/background-layer";
 import { buttonVariants } from "#/components/ui/button";
 import { createDataModule } from "#/data/data-module";
 import { DataModuleProvider } from "#/data/data-module-provider";
 import TanStackQueryDevtools from "#/integrations/tanstack-query/devtools";
+import monogram from "#/monogram.svg";
+import stack from "#/stack.webp";
 
 import appCss from "#/styles.css?url";
 
 const bodyClassName = cn(
-  "min-h-full overflow-x-hidden bg-background font-sans text-foreground antialiased",
+  "min-h-full bg-background font-sans text-foreground antialiased",
 );
 
 interface MyRouterContext {
@@ -42,7 +42,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
       {
         name: "theme-color",
-        content: "#111827",
+        content: "#090909",
       },
       {
         name: "description",
@@ -66,19 +66,16 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     links: [
       {
         rel: "icon",
-        href: "data:,",
+        href: monogram,
+      },
+      {
+        rel: "preload",
+        href: stack,
+        as: "image",
       },
       {
         rel: "stylesheet",
         href: appCss,
-      },
-      // Fetch the body font alongside the stylesheet instead of after it.
-      {
-        rel: "preload",
-        href: geistLatinFont,
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
       },
     ],
   }),
@@ -93,8 +90,7 @@ function RootComponent() {
 
   return (
     <DataModuleProvider dataModule={dataModule}>
-      <BackgroundLayer />
-      <div className="relative z-10">
+      <div className="overflow-x-clip">
         <Outlet />
       </div>
     </DataModuleProvider>
@@ -137,7 +133,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className={bodyClassName}>
         {children}
-        {import.meta.env.DEV && (
+        {import.meta.env.DEV && import.meta.env.VITE_DEVTOOLS === "true" && (
           <TanStackDevtools
             config={{
               position: "bottom-right",

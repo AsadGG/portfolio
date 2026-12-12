@@ -56,7 +56,7 @@ export function useIntro(): ViewState<string> {
 
   const profile = profileQuery.data?.[0];
   const engagements = engagementQuery.data;
-  if (profile && engagements) {
+  if (profile && engagementQuery.isReady && engagements) {
     if (profile.intro.includes("{years}") && engagements.length === 0) {
       return {
         status: "error",

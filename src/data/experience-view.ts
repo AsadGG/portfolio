@@ -55,7 +55,7 @@ export function useExperience(): ViewState<ExperienceEngagement[]> {
     );
   }
 
-  if (query.data && skillsQuery.data) {
+  if (query.isReady && skillsQuery.isReady && query.data && skillsQuery.data) {
     return {
       status: "ready",
       data: buildExperienceView(query.data, skillsQuery.data),

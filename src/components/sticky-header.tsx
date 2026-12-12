@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { MailIcon, MenuIcon } from "lucide-react";
+import { ArrowUpRightIcon, MenuIcon } from "lucide-react";
 
 import { Button, buttonVariants } from "#/components/ui/button";
 import {
@@ -9,160 +9,95 @@ import {
   DropdownMenuTrigger,
 } from "#/components/ui/dropdown-menu";
 import { useProfile } from "#/data/profile-view";
-import { SECTION_IDS } from "#/sections";
+import monogram from "#/monogram.svg";
+import { SECTION_IDS, scrollToSection } from "#/sections";
 import { useActiveSection } from "#/use-active-section";
 
-const sections = SECTION_IDS.filter((id) => id !== "hero");
-
-function scrollToSection(id: string) {
-  const section = document.getElementById(id);
-  if (!section) return;
-
-  section.scrollIntoView({
-    behavior: getScrollBehavior(),
-    block: "start",
-  });
-}
-
-function getScrollBehavior(): ScrollBehavior {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? "instant"
-    : "smooth";
-}
-
-function initials(name: string) {
-  const words = name.split(/\s+/).filter(Boolean);
-  const ends = words.length > 1 ? [words[0], words[words.length - 1]] : words;
-  return ends.map((word) => word[0].toUpperCase()).join("");
-}
+const sections = SECTION_IDS.filter((id) => id !== "hero").map((id) => ({
+  id,
+  label: id[0].toUpperCase() + id.slice(1),
+}));
 
 export function StickyHeader() {
   const profile = useProfile();
-  const activeSection = useActiveSection();
-  const name = profile.status === "ready" ? profile.data.name : "Portfolio";
+  const active = useActiveSection();
 
   return (
-    <header className="sticky top-0 z-50 h-16 bg-linear-to-b from-background/90 via-background/50 to-transparent">
-      <div className="mx-auto flex h-full w-[min(1200px,calc(100%-1.5rem))] items-center">
-        <div className="flex h-12 w-full items-center justify-between gap-3 rounded-full border border-white/8 bg-background/65 pr-1.5 pl-1.5 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-xl">
-          <Button
-            className="h-9 max-w-[60vw] gap-2.5 rounded-full pr-3.5 pl-1 text-sm font-medium text-foreground hover:bg-white/6"
-            onClick={() =>
-              window.scrollTo({
-                top: 0,
-                behavior: getScrollBehavior(),
-              })
-            }
-            variant="ghost"
-          >
-            <span
-              aria-hidden="true"
-              className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold tracking-tight text-primary-foreground"
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-17 w-page items-center justify-between lg:grid md:h-20 lg:grid-cols-[1fr_auto_1fr]">
+        <Button
+          aria-label={
+            profile.status === "ready" ? profile.data.name : "Back to top"
+          }
+          className="h-11 w-fit p-0 hover:bg-transparent hover:opacity-80"
+          onClick={() => scrollToSection("hero")}
+          variant="ghost"
+        >
+          <img alt="AR monogram" className="w-12 md:w-14" src={monogram} />
+        </Button>
+        <nav aria-label="Sections" className="hidden md:block">
+          <ul className="flex items-center gap-4 lg:gap-8">
+            {sections.map(({ id, label }) => (
+              <li key={id}>
+                <Button
+                  aria-current={active === id || undefined}
+                  className="relative h-10 px-1 text-sm font-medium text-[#b8b8bb] after:absolute after:inset-x-1 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-primary after:transition-transform hover:bg-transparent hover:text-white aria-current:text-white aria-current:after:scale-x-100 lg:text-[15px]"
+                  onClick={() => scrollToSection(id)}
+                  variant="ghost"
+                >
+                  {label}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-3 justify-self-end">
+          {profile.status === "ready" && (
+            <a
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-10 gap-2.5 rounded-full border-white/20 px-4 text-sm text-foreground hover:border-primary/60 hover:bg-primary/5 sm:h-11 sm:px-5",
+              )}
+              href={`mailto:${profile.data.email}`}
             >
-              {initials(name)}
-            </span>
-            <span className="truncate">{name}</span>
-          </Button>
-          <nav aria-label="Sections" className="hidden md:block">
-            <ul className="flex items-center gap-0.5">
-              {sections.map((section) => (
-                <li key={section}>
-                  <SectionButton
-                    {...getSectionLinkProps(section, activeSection)}
-                    label={sectionLabel(section)}
-                    onClick={() => scrollToSection(section)}
-                  />
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex items-center gap-1">
-            {profile.status === "ready" ? (
-              <a
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "hidden h-9 gap-2 rounded-full bg-primary px-4 text-sm text-primary-foreground hover:bg-primary/85 hover:text-primary-foreground lg:inline-flex",
-                )}
-                href={`mailto:${profile.data.email}`}
+              Let’s talk{" "}
+              <ArrowUpRightIcon
+                aria-hidden="true"
+                className="size-4.5 text-primary"
+              />
+            </a>
+          )}
+          <nav aria-label="Sections" className="md:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="Open section menu"
+                className="inline-flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-white/8"
               >
-                <MailIcon aria-hidden="true" />
-                Let’s talk
-              </a>
-            ) : null}
-            <nav aria-label="Sections" className="md:hidden">
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  aria-label="Open section menu"
-                  className="inline-flex size-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-white/8 focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <MenuIcon aria-hidden="true" className="size-5" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  className="min-w-52 rounded-2xl border border-white/10 bg-popover/95 p-1.5 backdrop-blur-xl"
-                >
-                  {sections.map((section) => (
-                    <DropdownMenuItem
-                      key={section}
-                      {...getSectionLinkProps(section, activeSection)}
-                      onClick={() => scrollToSection(section)}
-                    >
-                      {sectionLabel(section)}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </nav>
-          </div>
+                <MenuIcon aria-hidden="true" className="size-5" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                className="min-w-52 rounded-xl border bg-popover p-2"
+              >
+                {sections.map(({ id, label }) => (
+                  <DropdownMenuItem
+                    key={id}
+                    aria-current={active === id || undefined}
+                    className="h-11 px-4 text-base aria-current:text-primary"
+                    onClick={() => scrollToSection(id)}
+                  >
+                    {label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </nav>
         </div>
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-0.5 origin-left animate-scroll-progress bg-linear-to-r from-deep-sea-green to-primary"
+        className="absolute inset-x-0 -bottom-px h-px origin-left animate-scroll-progress bg-primary"
       />
     </header>
   );
-}
-
-function SectionButton({
-  className,
-  label,
-  onClick,
-  "aria-current": ariaCurrent,
-}: {
-  className: string;
-  label: string;
-  onClick: () => void;
-  "aria-current": "true" | undefined;
-}) {
-  return (
-    <Button
-      aria-current={ariaCurrent}
-      className={cn(
-        "h-9 rounded-full px-3.5 text-[0.8125rem] font-medium text-muted-foreground transition-colors hover:bg-white/6 hover:text-foreground",
-        className,
-      )}
-      onClick={onClick}
-      variant="ghost"
-    >
-      {label}
-    </Button>
-  );
-}
-
-function sectionLabel(section: (typeof sections)[number]) {
-  return section[0].toUpperCase() + section.slice(1);
-}
-
-function getSectionLinkProps(
-  section: (typeof sections)[number],
-  activeSection: (typeof SECTION_IDS)[number],
-) {
-  const active = activeSection === section;
-  return {
-    "aria-current": active ? ("true" as const) : undefined,
-    className: active
-      ? "bg-deep-sea-green text-foreground hover:bg-deep-sea-green"
-      : "text-sm md:text-[0.8125rem]",
-  };
 }

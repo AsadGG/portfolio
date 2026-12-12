@@ -1,6 +1,6 @@
 /**
  * Writes a card-sized copy of every Project thumbnail and records it as the
- * image's `cardSrc` in projects.json. Project cards and the 3D gallery show a
+ * image's `cardSrc` in projects.json. Project cards show a
  * thumbnail at around 370 CSS pixels wide, while the provided screens are up
  * to 3840 pixels wide, so the full images would waste megabytes.
  *

@@ -2,6 +2,31 @@ import { expect, test } from "@playwright/test";
 
 import { expectContactLinks } from "./contact-links";
 
+test("hero artwork and contact actions stay within the viewport", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#profile-name")).toBeVisible();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+      )
+      .toBe(0);
+    await expect(
+      page.getByRole("button", { name: "View projects" }),
+    ).toBeInViewport();
+    await expect(
+      page.locator("#hero").getByRole("link", { name: "GitHub" }),
+    ).toBeInViewport();
+  }
+});
+
 test("Profile hero shows its content and safe contact links", async ({
   page,
 }) => {

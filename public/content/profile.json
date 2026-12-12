@@ -4,11 +4,12 @@
   "data": {
     "name": "Asad Ur Rahman",
     "headline": "Senior Full-Stack Software Engineer",
+    "tagline": "I build web and mobile apps with React and TypeScript, and write the APIs behind them in Node.js.",
     "location": "Karachi, Pakistan",
     "email": "asadxero@gmail.com",
     "phone": "+92 310 2167445",
     "github": "https://github.com/AsadGG",
     "linkedin": "https://www.linkedin.com/in/asad-ur-rahman-20608a272",
-    "intro": "Full-Stack Software Engineer with {years}+ years of experience developing and maintaining production web, mobile, and backend applications. Experienced in TypeScript, JavaScript, React, Angular, React Native, Ionic, Node.js, Fastify, and PostgreSQL. Delivers end-to-end features across user interfaces, REST APIs, authentication, role-based access control, database workflows, and multi-tenant platforms."
+    "intro": "I’ve spent {years}+ years building software for teams in healthcare, retail, and renewable energy. My work ranges from mobile apps for customers to the dashboards that staff use every day.\n\nAt UrApp Technologies, I help junior developers integrate APIs and build reusable authentication and access controls for our backend services."
   }
 }

@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { ExternalLinkIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { type GalleryImage, ImageGallery } from "#/components/image-gallery";
 import { Markdown } from "#/components/markdown";
@@ -37,7 +37,7 @@ function SkillList({ skills, label }: { skills: string[]; label: string }) {
       {skills.map((skill) => (
         <li key={skill}>
           <Badge
-            className="h-6 rounded-md bg-deep-sea-green/70 px-2 font-mono text-[0.6875rem] font-normal text-wild-sand/85"
+            className="h-auto min-h-6 whitespace-normal rounded-md bg-secondary px-2 font-mono text-[0.6875rem] font-normal text-foreground/85"
             variant="secondary"
           >
             {skill}
@@ -69,6 +69,7 @@ export function ProjectDialog({
   onClose: () => void;
   returnFocus: { current: HTMLAnchorElement | null };
 }) {
+  const overview = useRef<HTMLDivElement>(null);
   const { getProjectDetail } = useDataModule();
   const [detail, setDetail] = useState<DetailState>({ status: "loading" });
 
@@ -99,8 +100,6 @@ export function ProjectDialog({
         if (!nextOpen && projectId) onClose();
       }}
       onOpenChangeComplete={(nextOpen) => {
-        // The card may be off-screen when the Project was opened from the
-        // hero gallery, so restoring focus must not scroll the page to it.
         if (!nextOpen) returnFocus.current?.focus({ preventScroll: true });
       }}
     >
@@ -108,19 +107,26 @@ export function ProjectDialog({
         aria-label={
           currentDetail.status === "ready" ? currentDetail.data.name : "Project"
         }
-        className="max-h-[min(90vh,60rem)] overflow-y-auto rounded-3xl bg-popover/95 p-6 text-sm shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)] ring-white/10 backdrop-blur-xl sm:max-w-3xl sm:p-10"
+        initialFocus={overview}
+        className="block overflow-hidden rounded-2xl bg-popover p-0 text-sm ring-white/10 sm:max-w-3xl [&_[data-slot=dialog-close]]:size-10 [&_[data-slot=dialog-close]]:rounded-full [&_[data-slot=dialog-close]]:bg-popover [&_[data-slot=dialog-close]]:ring-1 [&_[data-slot=dialog-close]]:ring-border"
       >
-        {currentDetail.status === "ready" ? (
-          <ProjectContents
-            onPartChange={onPartChange}
-            partId={partId}
-            project={currentDetail.data}
-          />
-        ) : currentDetail.status === "error" ? (
-          <p>{currentDetail.message}</p>
-        ) : (
-          <p aria-live="polite">Loading Project…</p>
-        )}
+        <div
+          ref={overview}
+          tabIndex={-1}
+          className="max-h-[min(90dvh,60rem)] overflow-y-auto overscroll-contain p-5 outline-none sm:p-10"
+        >
+          {currentDetail.status === "ready" ? (
+            <ProjectContents
+              onPartChange={onPartChange}
+              partId={partId}
+              project={currentDetail.data}
+            />
+          ) : currentDetail.status === "error" ? (
+            <p>{currentDetail.message}</p>
+          ) : (
+            <p aria-live="polite">Loading Project…</p>
+          )}
+        </div>
       </DialogContent>
     </Dialog>
   );
@@ -140,8 +146,8 @@ function ProjectContents({
 
   return (
     <div className="space-y-8">
-      <DialogHeader className="gap-4 pr-8">
-        <DialogTitle className="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
+      <DialogHeader className="gap-4">
+        <DialogTitle className="pr-10 text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
           {project.name}
         </DialogTitle>
         {project.clientName || project.role ? (
@@ -206,11 +212,11 @@ function ProjectContents({
         >
           <TabsList
             aria-label={`${project.name} Platforms`}
-            className="w-fit gap-1 rounded-full border-0 bg-white/5 p-1 ring-1 ring-white/10"
+            className="gap-2 border-b border-border pb-3"
           >
             {project.parts.map((part) => (
               <TabsTab
-                className="rounded-full px-4 py-1.5 font-medium transition-colors data-active:border-b-0 data-active:bg-white/10 data-active:text-foreground"
+                className="rounded-lg px-3 py-2 font-medium transition-colors data-active:border-b-0 data-active:bg-primary/10 data-active:text-primary"
                 key={part.id}
                 value={part.id}
               >

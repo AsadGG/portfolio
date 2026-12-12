@@ -50,6 +50,7 @@ export function SectionReveal({
     <div
       {...props}
       className={[
+        "scroll-mt-18 border-b border-border py-16 md:scroll-mt-20 md:py-20",
         className,
         state === "pending" || state === "waiting"
           ? "translate-y-6 opacity-0"

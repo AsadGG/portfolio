@@ -89,6 +89,19 @@ test("Project cards open a shareable dialog without losing scroll or card focus"
   await expect(card).toBeFocused();
 });
 
+test("mobile project details open at the top and keep the close button in reach", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?project=gripsun");
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("heading", { name: "Gripsun Privilege Club" }),
+  ).toBeInViewport();
+  await dialog.getByRole("tab", { name: "API" }).click();
+  await expect(dialog.getByRole("button", { name: "Close" })).toBeInViewport();
+});
+
 test("Project Parts are browsable in URL-backed tabs", async ({ page }) => {
   await page.goto("/?project=gripsun");
   const dialog = page.getByRole("dialog");
@@ -217,6 +230,8 @@ test("an Image opens a full-screen viewer and returns focus to the shared galler
     name: "View image full screen",
   });
 
+  // Direct links fetch the project before moving focus into the dialog.
+  await expect(dialog.locator(":focus")).toHaveCount(1);
   await page.keyboard.press("Tab");
   await expect(imageControl).toBeFocused();
   await page.keyboard.press("Enter");

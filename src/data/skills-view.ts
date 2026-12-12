@@ -44,7 +44,7 @@ export function useSkillsSection(): ViewState<SkillGroup[]> {
     );
   }
 
-  if (query.data) {
+  if (query.isReady && query.data) {
     return { status: "ready", data: groupSkillsSection(query.data), retry };
   }
 

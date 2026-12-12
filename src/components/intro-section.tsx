@@ -10,20 +10,20 @@ export function IntroSection() {
   const intro = useIntro();
 
   return (
-    <SectionReveal className="py-20 sm:py-28" data-section="about">
+    <SectionReveal data-section="about">
       <SectionState skeleton={<IntroSkeleton />} state={intro}>
         {(text) => (
           <section
             aria-labelledby="about"
-            className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+            className="grid gap-x-16 gap-y-9 lg:grid-cols-[2fr_3fr]"
           >
-            <div className="space-y-10">
+            <div className="space-y-10 max-lg:contents">
               <SectionHeading id="about" index="01">
                 About
               </SectionHeading>
               <AboutStats />
             </div>
-            <div className="space-y-6 text-xl leading-relaxed text-pretty text-foreground/85 sm:text-2xl sm:leading-relaxed lg:pt-10">
+            <div className="space-y-5 text-lg leading-relaxed text-pretty text-muted-foreground [&>p:first-child]:text-foreground sm:text-xl sm:leading-relaxed">
               {text.split(/\n\s*\n/).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -79,13 +79,16 @@ function AboutStats() {
   if (stats.length === 0) return null;
 
   return (
-    <dl className="grid max-w-md grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-card/50">
+    <dl className="grid max-w-sm grid-cols-3 gap-4 max-lg:order-last">
       {stats.map((stat) => (
-        <div className="flex flex-col-reverse gap-1 px-5 py-4" key={stat.label}>
+        <div
+          className="flex flex-col-reverse justify-end gap-2"
+          key={stat.label}
+        >
           <dt className="text-xs leading-snug text-muted-foreground">
             {stat.label}
           </dt>
-          <dd className="bg-linear-to-br from-foreground to-foreground/60 bg-clip-text text-3xl font-semibold tracking-tight text-transparent tabular-nums">
+          <dd className="text-3xl font-medium tracking-tight text-primary tabular-nums sm:text-4xl">
             {stat.value}
           </dd>
         </div>

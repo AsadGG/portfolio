@@ -1,5 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+test("the hero opens the project list and filters by engagement", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "View projects" }).click();
+  const filters = page.getByRole("group", { name: "Filter projects" });
+  await expect(filters).toBeInViewport();
+  const cards = page.locator("#experience").getByRole("link");
+  await expect(cards).toHaveCount(18);
+  await filters.getByRole("button", { name: "2Cimple" }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toHaveAccessibleName("Open Nano");
+  await filters.getByRole("button", { name: "Freelance" }).click();
+  await expect(cards).toHaveCount(5);
+  await filters.getByRole("button", { name: "All projects" }).click();
+  await expect(cards).toHaveCount(18);
+});
+
 test("Experience lists Engagements in order with dates and location", async ({
   page,
 }) => {
@@ -59,7 +78,7 @@ test("Experience shows ordered Project cards with Skill chips and Client names",
   const experience = page.locator("#experience");
   const urapp = experience
     .getByRole("heading", { level: 3, name: "UrApp Technologies" })
-    .locator("xpath=..");
+    .locator("xpath=ancestor::li[1]");
   await expect(urapp.getByRole("heading", { level: 4 })).toHaveText([
     "Sunday Market",
     "WedWise",
@@ -76,14 +95,14 @@ test("Experience shows ordered Project cards with Skill chips and Client names",
   ]);
   const cimple = experience
     .getByRole("heading", { level: 3, name: "2Cimple" })
-    .locator("xpath=..");
+    .locator("xpath=ancestor::li[1]");
   await expect(cimple.getByRole("heading", { level: 4 })).toHaveText(["Nano"]);
   await expect(urapp.getByText("React", { exact: true }).first()).toBeVisible();
   await expect(urapp.getByText("ky", { exact: true }).first()).toBeVisible();
 
   const freelance = experience
     .getByRole("heading", { level: 3, name: "Freelance" })
-    .locator("xpath=..");
+    .locator("xpath=ancestor::li[1]");
   await expect(freelance.getByRole("heading", { level: 4 })).toHaveText([
     "Gripsun Privilege Club",
     "DOWC",
@@ -102,9 +121,7 @@ test("Experience shows ordered Project cards with Skill chips and Client names",
   ).toBeVisible();
 });
 
-test("Project cards show their first Image or a no-image placeholder", async ({
-  page,
-}) => {
+test("Project cards show their first Image", async ({ page }) => {
   await page.goto("/");
 
   const experience = page.locator("#experience");
@@ -115,7 +132,7 @@ test("Project cards show their first Image or a no-image placeholder", async ({
   const thumbnail = wedWiseCard.getByRole("img");
   await expect(thumbnail).toHaveAttribute(
     "alt",
-    "WedWise Web app screen for Sign Up Setup Password 1.",
+    "WedWise Web app screen for Wedding Dashboard.",
   );
   await expect
     .poll(() =>
@@ -133,7 +150,7 @@ test("Project cards show their first Image or a no-image placeholder", async ({
   const pcmcThumbnail = cryptoCard.getByRole("img");
   await expect(pcmcThumbnail).toHaveAttribute(
     "alt",
-    "Private Crypto Mining Club (PCMC) Customer app screen for Registration.",
+    "Private Crypto Mining Club (PCMC) Customer app screen for PCMC Dashboard.",
   );
   await expect
     .poll(() =>
@@ -160,12 +177,12 @@ test("Gripsun card combines Part Skills and uses its Web Console image", async (
   await expect(skills.getByText("Expo", { exact: true })).toBeVisible();
 
   const thumbnail = gripsunCard.getByRole("img", {
-    name: "Gripsun Privilege Club Web Console screen for Login.",
+    name: "Gripsun Privilege Club Web Console screen for Home.",
   });
   await thumbnail.scrollIntoViewIfNeeded();
   await expect(thumbnail).toHaveAttribute(
     "src",
-    /images\/gripsun\/admin-console\/38-login\.webp$/,
+    /images\/gripsun\/admin-console\/00-home\.webp$/,
   );
   await expect
     .poll(() =>

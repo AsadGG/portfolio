@@ -1,10 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRightIcon } from "lucide-react";
 
+import { SpotlightCard } from "#/components/spotlight-card";
 import { Badge } from "#/components/ui/badge";
-import { Card, CardContent, CardHeader } from "#/components/ui/card";
 import type { ExperienceProject } from "#/data/data-module";
-import { usePointerTilt } from "#/use-pointer-tilt";
 
 export function ProjectCard({
   project,
@@ -13,13 +12,10 @@ export function ProjectCard({
   project: ExperienceProject;
   onOpen?: (element: HTMLAnchorElement) => void;
 }) {
-  const pointer = usePointerTilt<HTMLAnchorElement>({ maxTilt: 5 });
-
   return (
     <Link
-      {...pointer}
       aria-label={`Open ${project.name}`}
-      className="group/project flex h-full w-full rounded-2xl perspective-[1100px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      className="group/project block rounded-xl text-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       data-project-link={project.id}
       onClick={(event) => onOpen?.(event.currentTarget)}
       resetScroll={false}
@@ -30,78 +26,56 @@ export function ProjectCard({
       })}
       to="/"
     >
-      <Card className="relative h-full w-full gap-0 rounded-2xl bg-card/80 py-0 text-sm ring-white/8 transition-[transform,box-shadow] duration-300 ease-out transform-[rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/project:shadow-[0_30px_60px_-25px_color-mix(in_oklab,var(--blaze-orange)_35%,transparent)] group-hover/project:ring-white/20 motion-reduce:transform-none">
-        <div className="relative aspect-16/10 overflow-hidden border-b border-white/6 bg-[radial-gradient(ellipse_at_50%_120%,color-mix(in_oklab,var(--deep-sea-green)_65%,transparent),transparent_70%),linear-gradient(to_bottom,var(--secondary),var(--card))]">
-          {project.thumbnail ? (
+      <SpotlightCard className="gap-x-6 gap-y-2 rounded-xl p-4 sm:grid sm:grid-cols-[29%_1fr_auto] sm:grid-rows-[auto_auto_auto] sm:p-5">
+        {project.thumbnail && (
+          <div className="relative mb-2 aspect-video overflow-hidden rounded-lg bg-[radial-gradient(ellipse_at_bottom,#383532,#1d1c1b)] sm:row-span-full sm:mb-0 sm:aspect-auto sm:min-h-36">
             <img
               alt={project.thumbnail.alt}
-              className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover/project:scale-[1.04] data-[orientation=portrait]:object-contain data-[orientation=portrait]:pt-5 data-[orientation=portrait]:drop-shadow-[0_12px_24px_rgb(0_0_0/0.5)] motion-reduce:transition-none"
+              className="absolute inset-0 size-full object-contain data-[landscape=true]:object-cover data-[landscape=true]:object-top transition-transform duration-500 group-hover/project:scale-[1.04] motion-reduce:transition-none"
+              onLoad={({ currentTarget: image }) => {
+                image.dataset.landscape = String(
+                  image.naturalWidth > image.naturalHeight,
+                );
+              }}
               decoding="async"
               loading="lazy"
-              onLoad={(event) => {
-                const image = event.currentTarget;
-                image.dataset.orientation =
-                  image.naturalHeight > image.naturalWidth
-                    ? "portrait"
-                    : "landscape";
-              }}
               src={project.thumbnail.cardSrc ?? project.thumbnail.src}
             />
-          ) : (
-            <div
-              aria-label={`Placeholder image for ${project.name}`}
-              className="flex size-full flex-col items-center justify-center gap-2 px-4 text-center"
-              role="img"
-            >
-              <span className="font-mono text-[11px] tracking-[0.25em] text-muted-foreground uppercase">
-                Placeholder
-              </span>
-              <span className="text-base font-medium">{project.name}</span>
-            </div>
-          )}
-          <span
-            aria-hidden="true"
-            className="absolute top-3 right-3 flex h-8 items-center gap-1.5 rounded-full bg-background/80 pr-2.5 pl-3 text-xs font-medium text-foreground opacity-0 -translate-y-1 ring-1 ring-white/10 backdrop-blur-md transition-[opacity,translate] duration-300 group-hover/project:translate-y-0 group-hover/project:opacity-100 group-focus-visible/project:translate-y-0 group-focus-visible/project:opacity-100 motion-reduce:translate-y-0"
-          >
-            View
-            <ArrowUpRightIcon className="size-3.5" />
-          </span>
-        </div>
-        <CardHeader className="gap-1 px-5 pt-5">
-          <h4 className="text-base font-semibold tracking-tight text-foreground transition-colors group-hover/project:text-primary">
+          </div>
+        )}
+        <div className="pr-7 sm:col-start-2 sm:pr-0">
+          <h4 className="text-lg font-semibold tracking-tight transition-colors group-hover/project:text-primary">
             {project.name}
           </h4>
-          {project.clientName ? (
-            <p className="text-xs text-muted-foreground">
+          {project.clientName && (
+            <p className="mt-1 text-xs text-muted-foreground">
               Client: {project.clientName}
             </p>
-          ) : null}
-        </CardHeader>
-        <CardContent className="flex flex-1 flex-col gap-4 px-5 pt-3 pb-5">
-          <p className="line-clamp-3 leading-relaxed text-muted-foreground">
-            {project.summary}
-          </p>
-          <ul
-            aria-label={`Skills used in ${project.name}`}
-            className="mt-auto flex flex-wrap gap-1.5 pt-1"
-          >
-            {project.skills.map((skill) => (
-              <li key={skill}>
-                <Badge
-                  className="rounded-md bg-deep-sea-green/70 font-mono text-[0.6875rem] font-normal text-wild-sand/85"
-                  variant="secondary"
-                >
-                  {skill}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-        <span
+          )}
+        </div>
+        <ArrowUpRightIcon
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(32rem_circle_at_var(--mx,50%)_var(--my,0%),rgb(255_255_255/0.07),transparent_45%)] opacity-0 transition-opacity duration-300 group-hover/project:opacity-100"
+          className="size-5 text-primary transition-transform group-hover/project:translate-x-0.5 group-hover/project:-translate-y-0.5 max-sm:absolute max-sm:right-4 max-sm:bottom-4 sm:col-start-3 sm:row-start-1"
         />
-      </Card>
+        <p className="line-clamp-2 leading-relaxed text-muted-foreground sm:col-span-2 sm:col-start-2">
+          {project.summary}
+        </p>
+        <ul
+          aria-label={`Skills used in ${project.name}`}
+          className="flex flex-wrap content-start gap-1.5 pt-2 max-sm:pr-7 sm:col-span-2 sm:col-start-2"
+        >
+          {project.skills.map((skill) => (
+            <li key={skill}>
+              <Badge
+                className="h-auto min-h-6 rounded-md bg-white/6 text-[11px] font-normal whitespace-normal text-foreground/85"
+                variant="secondary"
+              >
+                {skill}
+              </Badge>
+            </li>
+          ))}
+        </ul>
+      </SpotlightCard>
     </Link>
   );
 }

@@ -38,7 +38,7 @@ const config = defineConfig({
   },
   resolve: { tsconfigPaths: true },
   plugins: lazyPlugins(() => [
-    devtools(),
+    process.env.VITE_DEVTOOLS === "true" && devtools(),
     tailwindcss(),
     tanstackStart({ spa: { enabled: true } }),
     viteReact(),

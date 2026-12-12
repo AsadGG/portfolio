@@ -1,6 +1,6 @@
 # Portfolio
 
-The personal portfolio of Asad Ur Rahman, a full-stack software engineer. It is a single-page site covering intro, highlights, skills, experience and education. Each Project opens in a dialog with an image gallery. Behind the content, a WebGL scene shows a 3D gallery of Project thumbnails.
+The personal portfolio of Asad Ur Rahman, a full-stack software engineer. It is a single-page site covering intro, highlights, skills, experience and education. Each Project opens in a dialog with an image gallery. The opening illustration uses a WebP image with a decorative canvas layer that respects reduced motion.
 
 ## Stack
 
@@ -8,7 +8,7 @@ The personal portfolio of Asad Ur Rahman, a full-stack software engineer. It is 
 - React 19 with the React Compiler
 - [TanStack DB](https://tanstack.com/db) and TanStack Query for content, fetched with [ky](https://github.com/sindresorhus/ky) and validated with [zod](https://zod.dev)
 - [Tailwind CSS](https://tailwindcss.com) v4 and [shadcn/ui](https://ui.shadcn.com) on Base UI
-- [React Three Fiber](https://r3f.docs.pmnd.rs) and drei for the background scene
+- Simple Icons for technology marks
 - [Vite+](https://www.npmjs.com/package/vite-plus) (`vp`) for the dev server, build, lint, format, type checks and unit tests
 - Playwright and axe-core for end-to-end and accessibility tests
 
@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-The dev server runs at http://localhost:3000.
+The dev server runs at http://localhost:3000. Set VITE_DEVTOOLS=true to show the TanStack developer panel.
 
 ## Scripts
 
@@ -63,7 +63,7 @@ The site's content is not in the code. It lives as JSON in [public/content/](pub
 
 | File                    | Holds                                              |
 | ----------------------- | -------------------------------------------------- |
-| `profile.json`          | Name, Headline, Intro and contact details          |
+| `profile.json`          | Name, Headline, tagline, Intro and contact details          |
 | `highlights.json`       | Career Highlights                                  |
 | `skill-categories.json` | Skill Categories                                   |
 | `skills.json`           | Skills and their categories                        |
@@ -81,7 +81,7 @@ To change what the site shows, edit these files. Project images go under `public
 public/content/     JSON content, project images and card thumbnails
 scripts/            Card thumbnail generator
 src/routes/         Routes (the site is a single route, index.tsx)
-src/components/     Section components, the project dialog and the 3D background
+src/components/     Section components, the project dialog and the hero artwork
 src/components/ui/  shadcn components
 src/data/           Collections, schemas and per-section view hooks
 tests/              Unit tests (Vitest via Vite+)

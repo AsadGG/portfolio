@@ -93,7 +93,7 @@ export function ImageGallery({
         handleGalleryNavigationKey(event, showPrevious, showNext)
       }
     >
-      <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_0%,color-mix(in_oklab,var(--blaze-orange)_10%,transparent),transparent_70%)] bg-black/30 ring-1 ring-white/10">
+      <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_0%,color-mix(in_oklab,var(--primary)_10%,transparent),transparent_70%)] bg-black/30 ring-1 ring-white/10">
         <Button
           aria-label="View image full screen"
           className="group/stage size-full rounded-none border-0 p-0 hover:bg-transparent"
@@ -146,7 +146,7 @@ export function ImageGallery({
             className="h-0.5 w-full max-w-48 overflow-hidden rounded-full bg-white/10"
           >
             <div
-              className="h-full rounded-full bg-linear-to-r from-deep-sea-green to-primary transition-[width] duration-300 ease-out"
+              className="h-full rounded-full bg-linear-to-r from-orange-300 to-primary transition-[width] duration-300 ease-out"
               style={{
                 width: `${((currentIndex + 1) / images.length) * 100}%`,
               }}

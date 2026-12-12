@@ -12,6 +12,7 @@ import { ProfileHero, ProfileHeroSkeleton } from "#/components/profile-hero";
 import { SectionState } from "#/components/section-state";
 import { SkillsSection } from "#/components/skills-section";
 import { StickyHeader } from "#/components/sticky-header";
+import { TechnologyStrip } from "#/components/technology-strip";
 import { useProfile } from "#/data/profile-view";
 
 const ProjectDialog = lazy(() =>
@@ -56,10 +57,11 @@ function Home() {
     <>
       <StickyHeader />
       <ActiveSectionTracker />
-      <main className="mx-auto w-[min(1200px,calc(100%-2.5rem))]">
+      <main className="mx-auto w-page">
         <SectionState skeleton={<ProfileHeroSkeleton />} state={profile}>
           {(data) => <ProfileHero profile={data} />}
         </SectionState>
+        <TechnologyStrip />
         <IntroSection />
         <HighlightsSection />
         <SkillsSection />

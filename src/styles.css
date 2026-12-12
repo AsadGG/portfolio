@@ -11,35 +11,25 @@
 :root {
   color-scheme: dark;
 
-  /*
-   * Brand palette. Hex values so the WebGL scene can read them too.
-   * Mirage = gray-900, Blaze Orange = orange-600, Deep Sea Green = teal-900,
-   * Wild Sand = slate-200.
-   */
-  --mirage: #111827;
-  --blaze-orange: #ea580c;
-  --deep-sea-green: #134e4a;
-  --wild-sand: #e2e8f0;
-
-  --background: var(--mirage);
-  --foreground: var(--wild-sand);
-  --card: color-mix(in oklab, var(--mirage) 92%, var(--wild-sand));
-  --card-foreground: var(--wild-sand);
-  --popover: color-mix(in oklab, var(--mirage) 95%, var(--wild-sand));
-  --popover-foreground: var(--wild-sand);
-  --primary: var(--blaze-orange);
-  --primary-foreground: var(--mirage);
-  --secondary: var(--deep-sea-green);
-  --secondary-foreground: var(--wild-sand);
-  --muted: color-mix(in oklab, var(--mirage) 85%, var(--wild-sand));
-  --muted-foreground: color-mix(in oklab, var(--wild-sand) 70%, var(--mirage));
-  --accent: var(--deep-sea-green);
-  --accent-foreground: var(--wild-sand);
+  --background: #090909;
+  --foreground: #f7f7f6;
+  --card: #131313;
+  --card-foreground: var(--foreground);
+  --popover: #151515;
+  --popover-foreground: var(--foreground);
+  --primary: #ff782e;
+  --primary-foreground: #100b07;
+  --secondary: #232323;
+  --secondary-foreground: var(--foreground);
+  --muted: #242424;
+  --muted-foreground: #a6a6aa;
+  --accent: #292827;
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.637 0.237 25.331);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
-  --ring: var(--blaze-orange);
+  --ring: var(--primary);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -47,22 +37,19 @@
   --chart-5: oklch(0.269 0 0);
   --radius: 0.75rem;
   --sidebar: var(--card);
-  --sidebar-foreground: var(--wild-sand);
-  --sidebar-primary: var(--blaze-orange);
-  --sidebar-primary-foreground: var(--mirage);
-  --sidebar-accent: var(--deep-sea-green);
-  --sidebar-accent-foreground: var(--wild-sand);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--background);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: var(--blaze-orange);
+  --sidebar-ring: var(--primary);
 }
 
 @theme inline {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
-  --color-mirage: var(--mirage);
-  --color-blaze-orange: var(--blaze-orange);
-  --color-deep-sea-green: var(--deep-sea-green);
-  --color-wild-sand: var(--wild-sand);
+  --spacing-page: min(1220px, max(86vw, min(36rem, calc(100% - 2.5rem))));
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -104,28 +91,18 @@
   --radius-3xl: calc(var(--radius) * 2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  --animate-scroll-cue: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  /*
-   * The hero entrance. tw-animate-css also animates a blur filter, which keeps
-   * its animation off the compositor; this one moves only opacity and
-   * transform. Set `--rise-delay` to stagger elements.
-   */
-  --animate-rise: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0ms)
-    both;
+  --animate-rise: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drift: drift 8s ease-in-out infinite alternate;
+
+  @keyframes drift {
+    from { translate: -1% 1%; }
+    to { translate: 1% -2%; }
+  }
 
   @keyframes rise {
     from {
       opacity: 0;
       transform: translateY(1rem);
-    }
-  }
-
-  @keyframes scroll-cue {
-    from {
-      transform: translateY(-100%);
-    }
-    to {
-      transform: translateY(100%);
     }
   }
 }
@@ -165,26 +142,28 @@
     text-rendering: optimizeLegibility;
   }
 
+  button:enabled { cursor: pointer; }
+
   a {
-    color: var(--blaze-orange);
-    text-decoration-color: color-mix(in oklab, var(--blaze-orange) 40%, transparent);
+    color: var(--primary);
+    text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: color 180ms ease;
   }
 
   a:hover {
-    color: color-mix(in oklab, var(--blaze-orange) 70%, white);
+    color: color-mix(in oklab, var(--primary) 70%, white);
   }
 
   :focus-visible {
-    outline: 2px solid var(--blaze-orange);
+    outline: 2px solid var(--primary);
     outline-offset: 3px;
   }
 
   ::selection {
     color: var(--primary-foreground);
-    background-color: var(--blaze-orange);
+    background-color: var(--primary);
   }
 
   code {

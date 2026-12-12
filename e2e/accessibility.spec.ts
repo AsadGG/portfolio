@@ -130,7 +130,13 @@ test("keyboard navigation follows page order and restores focus from a trapped d
   );
   expect(navigationIndexes).toHaveLength(navigationControlCount);
   expect(navigationIndexes.at(-1)).toBeLessThan(firstHeroIndex);
-  expect(focusOrder.filter((item) => item.startsWith("hero:"))).toHaveLength(4);
+  expect(focusOrder.filter((item) => item.startsWith("hero:"))).toEqual([
+    "hero:View projects",
+    "hero:GitHub",
+    "hero:LinkedIn",
+    "hero:Email",
+    "hero:+92 310 2167445",
+  ]);
   expect(focusOrder.at(-1)).toBe("card:WedWise");
 
   await page.keyboard.press("Enter");
